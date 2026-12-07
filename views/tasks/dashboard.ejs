@@ -1,0 +1,51 @@
+<%- include('../partials/navbar') %>
+
+<main class="dashboard">
+  <section class="dashboard-heading">
+    <div>
+      <span class="eyebrow">WORKSPACE</span>
+      <h1>Welcome, <%= currentUser.name %> 👋</h1>
+      <p>Manage your tasks and stay ahead of your deadlines.</p>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="showTaskForm">
+      + Add New Task
+    </button>
+  </section>
+
+  <%- include('../partials/alerts') %>
+
+  <section class="stats-grid">
+    <article class="stat-card">
+      <span>Total Tasks</span>
+      <strong id="totalTasks">0</strong>
+    </article>
+    <article class="stat-card">
+      <span>Pending</span>
+      <strong id="pendingTasks">0</strong>
+    </article>
+    <article class="stat-card">
+      <span>Completed</span>
+      <strong id="completedTasks">0</strong>
+    </article>
+  </section>
+
+  <section class="task-panel">
+    <div class="panel-heading">
+      <div>
+        <h2>Your Tasks</h2>
+        <p>All your deadlines in one place.</p>
+      </div>
+    </div>
+
+    <div id="taskList" class="task-list">
+      <div class="empty-state">
+        <h3>Your task list will appear here</h3>
+        <p>Create your first task to get started.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>
+<script src="/js/dashboard.js" defer></script>

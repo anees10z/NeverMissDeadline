@@ -1,0 +1,15 @@
+<header class="navbar">
+  <a href="/" class="brand">Never<span>Miss</span></a>
+
+  <nav class="nav-links">
+    <% if (currentUser) { %>
+      <a href="/dashboard">Dashboard</a>
+      <form action="/auth/logout" method="POST" class="inline-form">
+        <button type="submit" class="nav-logout">Logout</button>
+      </form>
+    <% } else { %>
+      <a href="/auth/login">Login</a>
+      <a href="/auth/register" class="nav-register">Sign Up</a>
+    <% } %>
+  </nav>
+</header>
