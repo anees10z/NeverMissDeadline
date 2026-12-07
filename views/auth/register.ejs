@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account | Never Miss Deadline</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="auth-container">
+    <div class="auth-card">
+      <h1>Create your account</h1>
+      <p>Start managing your deadlines today.</p>
+
+      <% if (errors.length) { %>
+        <div class="error-message">
+          <% errors.forEach(error => { %>
+            <p><%= error.msg %></p>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <form action="/auth/register" method="POST">
+        <label>Full name</label>
+        <input type="text" name="name" value="<%= values.name || '' %>" required minlength="2">
+
+        <label>Email address</label>
+        <input type="email" name="email" value="<%= values.email || '' %>" required>
+
+        <label>Password</label>
+        <input type="password" name="password" minlength="8" required>
+
+        <button type="submit">Create Account</button>
+      </form>
+
+      <p class="auth-link">
+        Already have an account?
+        <a href="/auth/login">Login</a>
+      </p>
+    </div>
+  </main>
+</body>
+</html>

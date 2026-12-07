@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Never Miss Deadline</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="auth-container">
+    <div class="auth-card">
+      <h1>Welcome back</h1>
+      <p>Login to continue managing your tasks.</p>
+
+      <% if (errors.length) { %>
+        <div class="error-message">
+          <% errors.forEach(error => { %>
+            <p><%= error.msg %></p>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <form action="/auth/login" method="POST">
+        <label>Email address</label>
+        <input type="email" name="email" value="<%= values.email || '' %>" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+      </form>
+
+      <p class="auth-link">
+        Don't have an account?
+        <a href="/auth/register">Create Account</a>
+      </p>
+    </div>
+  </main>
+</body>
+</html>
