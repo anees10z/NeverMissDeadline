@@ -11,6 +11,8 @@ import { createSessionMiddleware } from "./config/session.js";
 import authRoutes from "./routes/authRoutes.js";
 import pageRoutes from "./routes/pageRoutes.js";
 
+import taskRoutes from "./routes/taskRoutes.js";
+
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -24,6 +26,8 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use(createSessionMiddleware());
+
+
 
 // Make session information available in EJS pages.
 app.use((req, res, next) => {
@@ -42,6 +46,8 @@ app.use("/auth", rateLimit({
 
 app.use("/auth", authRoutes);
 app.use("/", pageRoutes);
+
+app.use("/api/tasks", taskRoutes);
 
 app.use((req, res) => {
   res.status(404).send("Page not found");
