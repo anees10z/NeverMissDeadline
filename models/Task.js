@@ -26,6 +26,12 @@ const taskSchema = new mongoose.Schema(
       type: Date,
       required: true
     },
+    timeZone: {
+      type: String,
+      trim: true,
+      maxlength: 64,
+      default: "UTC"
+    },
     isCompleted: {
       type: Boolean,
       default: false

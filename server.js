@@ -21,8 +21,8 @@ app.set("views", path.join(__dirname, "views"));
 app.set("trust proxy", 1);
 
 app.use(helmet());
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
+app.use(express.urlencoded({ extended: true, limit: "20kb" }));
+app.use(express.json({ limit: "20kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use(createSessionMiddleware());
@@ -37,25 +37,36 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use("/auth", rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 30,
-  standardHeaders: "draft-7",
-  legacyHeaders: false
-}));
-
 app.use("/auth", authRoutes);
+
+app.use(
+  "/api/tasks",
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 300,
+    standardHeaders: "draft-7",
+    legacyHeaders: false
+  }),
+  taskRoutes
+);
+
 app.use("/", pageRoutes);
 
-app.use("/api/tasks", taskRoutes);
 
 app.use((req, res) => {
-  res.status(404).send("Page not found");
+  if (req.originalUrl.startsWith("/api/")) {
+    return res.status(404).json({ success: false, message: "API endpoint not found." });
+  }
+  return res.status(404).render("pages/not-found", { title: "Page not found" });
 });
 
 app.use((error, req, res, next) => {
-  console.error(error);
-  res.status(500).send("Something went wrong. Please try again.");
+  console.error("Application error:", error);
+  const status = error.code === 11000 ? 409 : (Number.isInteger(error.status) && error.status >= 400 && error.status < 600 ? error.status : 500);
+  if (req.originalUrl.startsWith("/api/")) {
+    return res.status(status).json({ success: false, message: status === 500 ? "Internal server error. Please try again." : (status === 409 ? "An account with this email already exists." : error.message) });
+  }
+  return res.status(status).render("pages/error", { title: "Something went wrong", message: status === 500 ? "Something went wrong. Please try again." : (status === 409 ? "An account with this email already exists." : error.message) });
 });
 
 const PORT = process.env.PORT || 3000;

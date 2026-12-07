@@ -11,9 +11,16 @@ const transporter = nodemailer.createTransport({
 });
 
 export const sendReminderEmail = async ({ to, task }) => {
+  const timeZone = task.timeZone || "UTC";
   const deadline = new Date(task.deadline).toLocaleString("en-IN", {
     dateStyle: "medium",
-    timeStyle: "short"
+    timeStyle: "short",
+    timeZone
+  });
+  const reminderTime = new Date(task.reminderTime).toLocaleString("en-IN", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone
   });
 
   return transporter.sendMail({
@@ -26,6 +33,7 @@ export const sendReminderEmail = async ({ to, task }) => {
       `This is a reminder for your task: ${task.title}`,
       ``,
       `Description: ${task.description || "No description provided."}`,
+      `Reminder time: ${reminderTime}`,
       `Deadline: ${deadline}`,
       ``,
       `Please complete your task before the deadline.`,
@@ -39,6 +47,7 @@ export const sendReminderEmail = async ({ to, task }) => {
         <p>This is a reminder for your task:</p>
         <h3>${escapeHTML(task.title)}</h3>
         <p>${escapeHTML(task.description || "No description provided.")}</p>
+        <p><strong>Reminder time:</strong> ${escapeHTML(reminderTime)}</p>
         <p><strong>Deadline:</strong> ${escapeHTML(deadline)}</p>
         <p>Please complete your task before the deadline.</p>
         <hr>

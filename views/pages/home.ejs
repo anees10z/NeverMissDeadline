@@ -1,69 +1,51 @@
-<%- include('../partials/navbar') %>
+<!DOCTYPE html>
+<html lang="en">
 
-<main class="hero">
-  <section class="hero-content">
-    <span class="eyebrow">STAY ORGANIZED • STAY PRODUCTIVE</span>
-    <h1>Never miss a <span>deadline</span> again.</h1>
-    <p>
-      Manage your tasks, track important deadlines, and receive timely
-      email reminders so you can focus on what matters.
-    </p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>
+    <%= title %> | Never Miss Deadline
+  </title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/dashboard.js" defer></script>
+</head>
 
-    <div class="hero-actions">
-      <% if (currentUser) { %>
-        <a href="/dashboard" class="btn btn-primary">Go to Dashboard</a>
-      <% } else { %>
-        <a href="/auth/register" class="btn btn-primary">Get Started</a>
-        <a href="/auth/login" class="btn btn-secondary">Login</a>
-      <% } %>
-    </div>
-  </section>
+<body>
+  <%- include('../partials/navbar') %>
+    <main class="dashboard">
+      <section class="dashboard-heading">
+        <div><span class="eyebrow">YOUR WORKSPACE</span>
+          <h1>
+            <% if (currentUser) { %>
+              Welcome, <%= currentUser.name %> 👋
+                <% } else { %>
+                  Welcome to Never Miss Deadline 👋
+                  <% } %>
+          </h1>
+          <p>Manage your tasks and stay ahead of your deadlines.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="showTaskForm">＋ Add new task</button>
+      </section>
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card"><span>Total tasks</span><strong id="totalTasks">0</strong></article>
+        <article class="stat-card"><span>Pending</span><strong id="pendingTasks">0</strong></article>
+        <article class="stat-card"><span>Completed</span><strong id="completedTasks">0</strong></article>
+      </section>
+      <section class="task-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">OVERVIEW</span>
+            <h2>Your tasks</h2>
+            <p>All your deadlines in one place.</p>
+          </div>
+        </div>
+        <div id="taskList" class="task-list">
+          <div class="loading-state">Loading your tasks…</div>
+        </div>
+      </section>
+    </main>
+    <%- include('../partials/footer') %>
+</body>
 
-  <section class="hero-card">
-    <div class="hero-card-top">
-      <span>YOUR PRODUCTIVITY</span>
-      <span class="status-dot">● Active</span>
-    </div>
-    <div class="preview-task">
-      <div>
-        <strong>Complete project report</strong>
-        <p>Prepare and submit the final report</p>
-      </div>
-      <span class="task-tag">Pending</span>
-    </div>
-    <div class="preview-task">
-      <div>
-        <strong>Prepare for interview</strong>
-        <p>Revise technical concepts</p>
-      </div>
-      <span class="task-tag">Upcoming</span>
-    </div>
-    <div class="reminder-preview">
-      <span>🔔</span>
-      <div>
-        <strong>Reminder enabled</strong>
-        <p>We'll remind you before your deadline.</p>
-      </div>
-    </div>
-  </section>
-</main>
-
-<section class="features">
-  <h2>Everything you need to stay on track</h2>
-  <div class="feature-grid">
-    <article class="feature-card">
-      <h3>Task Management</h3>
-      <p>Create, update, complete, and organize your tasks in one place.</p>
-    </article>
-    <article class="feature-card">
-      <h3>Smart Reminders</h3>
-      <p>Get email reminders before your important deadlines.</p>
-    </article>
-    <article class="feature-card">
-      <h3>Track Progress</h3>
-      <p>Keep track of pending and completed tasks through your dashboard.</p>
-    </article>
-  </div>
-</section>
-
-<%- include('../partials/footer') %>
+</html>
