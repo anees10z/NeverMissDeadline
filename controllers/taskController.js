@@ -1,4 +1,8 @@
 import * as taskService from "../services/taskService.js";
+import {
+  scheduleReminder,
+  cancelReminder
+} from "../services/reminderService.js";
 
 const handleError = (res, error) => {
   console.error("Task API error:", error);
@@ -25,9 +29,8 @@ export const listTasks = async (req, res) => {
 
 export const createTask = async (req, res) => {
   try {
-    const { deadline, reminderTime } = req.body;
-    const deadlineDate = new Date(deadline);
-    const reminderDate = new Date(reminderTime);
+    const deadlineDate = new Date(req.body.deadline);
+    const reminderDate = new Date(req.body.reminderTime);
 
     if (deadlineDate <= new Date()) {
       return res.status(400).json({
@@ -49,9 +52,11 @@ export const createTask = async (req, res) => {
       reminderTime: reminderDate
     });
 
+    await scheduleReminder(task);
+
     return res.status(201).json({
       success: true,
-      message: "Task created successfully.",
+      message: "Task created and reminder scheduled successfully.",
       task
     });
   } catch (error) {
@@ -81,9 +86,8 @@ export const getTask = async (req, res) => {
 
 export const editTask = async (req, res) => {
   try {
-    const { deadline, reminderTime } = req.body;
-    const deadlineDate = new Date(deadline);
-    const reminderDate = new Date(reminderTime);
+    const deadlineDate = new Date(req.body.deadline);
+    const reminderDate = new Date(req.body.reminderTime);
 
     if (
       deadlineDate <= new Date() ||
@@ -113,9 +117,11 @@ export const editTask = async (req, res) => {
       });
     }
 
+    await scheduleReminder(task);
+
     return res.status(200).json({
       success: true,
-      message: "Task updated successfully.",
+      message: "Task updated and reminder rescheduled successfully.",
       task
     });
   } catch (error) {
@@ -137,11 +143,17 @@ export const toggleCompletion = async (req, res) => {
       });
     }
 
+    if (task.isCompleted) {
+      await cancelReminder(task);
+    } else {
+      await scheduleReminder(task);
+    }
+
     return res.status(200).json({
       success: true,
       message: task.isCompleted
-        ? "Task marked as completed."
-        : "Task marked as pending.",
+        ? "Task completed. Reminder cancelled."
+        : "Task marked pending. Reminder scheduled.",
       task
     });
   } catch (error) {
@@ -151,21 +163,28 @@ export const toggleCompletion = async (req, res) => {
 
 export const removeTask = async (req, res) => {
   try {
-    const task = await taskService.deleteTask(
+    const existingTask = await taskService.getTaskById(
       req.session.user.id,
       req.params.id
     );
 
-    if (!task) {
+    if (!existingTask) {
       return res.status(404).json({
         success: false,
         message: "Task not found."
       });
     }
 
+    await cancelReminder(existingTask);
+
+    await taskService.deleteTask(
+      req.session.user.id,
+      req.params.id
+    );
+
     return res.status(200).json({
       success: true,
-      message: "Task deleted successfully."
+      message: "Task deleted and reminder cancelled."
     });
   } catch (error) {
     return handleError(res, error);
