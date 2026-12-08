@@ -5,6 +5,7 @@ import path from "path";
 import helmet from "helmet";
 import { fileURLToPath } from "url";
 import { rateLimit } from "express-rate-limit";
+import { processDueReminders } from "./services/freeReminderService.js";
 
 import { createSessionMiddleware } from "./config/session.js";
 
@@ -46,6 +47,36 @@ app.use(
   }),
   taskRoutes
 );
+
+
+app.post("/api/internal/process-reminders", async (req, res) => {
+  try {
+    const secret = process.env.CRON_SECRET;
+
+    if (!secret || req.get("authorization") !== `Bearer ${secret}`) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized."
+      });
+    }
+
+    const result = await processDueReminders();
+
+    return res.json({
+      success: true,
+      message: "Reminder processing completed.",
+      ...result
+    });
+  } catch (error) {
+    console.error("Scheduled reminder error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Reminder processing failed."
+    });
+  }
+});
+
 
 app.use("/", pageRoutes);
 

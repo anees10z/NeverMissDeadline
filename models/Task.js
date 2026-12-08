@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose";
 
 const taskSchema = new mongoose.Schema(
@@ -39,6 +40,23 @@ const taskSchema = new mongoose.Schema(
     reminderJobId: {
       type: String,
       default: null
+    },
+    reminderStatus: {
+      type: String,
+      enum: ["pending", "sending", "sent", "cancelled"],
+      default: "pending"
+    },
+    reminderLockUntil: {
+      type: Date,
+      default: null
+    },
+    reminderSentAt: {
+      type: Date,
+      default: null
+    },
+    reminderAttempts: {
+      type: Number,
+      default: 0
     }
   },
   { timestamps: true }
