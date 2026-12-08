@@ -1,4 +1,6 @@
+
 import { Router } from "express";
+
 import {
   showRegister,
   register,
@@ -17,13 +19,32 @@ import {
   redirectIfAuthenticated
 } from "../middleware/authMiddleware.js";
 
+import {
+  loginLimiter,
+  registerLimiter
+} from "../middleware/authRateLimit.js";
+
 const router = Router();
 
 router.get("/register", redirectIfAuthenticated, showRegister);
-router.post("/register", redirectIfAuthenticated, registerRules, register);
+
+router.post(
+  "/register",
+  redirectIfAuthenticated,
+  registerLimiter,
+  registerRules,
+  register
+);
 
 router.get("/login", redirectIfAuthenticated, showLogin);
-router.post("/login", redirectIfAuthenticated, loginRules, login);
+
+router.post(
+  "/login",
+  redirectIfAuthenticated,
+  loginLimiter,
+  loginRules,
+  login
+);
 
 router.post("/logout", requireAuth, logout);
 
