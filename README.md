@@ -259,5 +259,4 @@ While building this project, I gained practical experience with:
 ---
 
 **Never Miss Deadline** – A project built to make task and deadline management easier.
-<hr>
-**Md Anees Khan**:heart:
+
