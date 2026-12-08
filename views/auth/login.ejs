@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Login | Never Miss Deadline</title>
+
   <link rel="stylesheet" href="/css/style.css">
 </head>
+
 <body>
   <main class="auth-container">
     <div class="auth-card">
+
       <h1>Welcome back</h1>
       <p>Login to continue managing your tasks.</p>
 
       <% if (errors.length) { %>
-        <div class="error-message">
+        <div class="error-message" role="alert">
           <% errors.forEach(error => { %>
             <p><%= error.msg %></p>
           <% }) %>
@@ -21,19 +25,39 @@
       <% } %>
 
       <form action="/auth/login" method="POST">
-        <label>Email address</label>
-        <input type="email" name="email" value="<%= values.email || '' %>" required>
 
-        <label>Password</label>
-        <input type="password" name="password" required>
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          value="<%= values.email || '' %>"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
 
-        <button type="submit">Login</button>
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit" class="btn btn-primary auth-button">
+          Login <span aria-hidden="true">→</span>
+        </button>
+
       </form>
 
       <p class="auth-link">
         Don't have an account?
         <a href="/auth/register">Create Account</a>
       </p>
+
     </div>
   </main>
 </body>
