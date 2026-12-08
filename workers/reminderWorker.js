@@ -4,6 +4,7 @@ import reminderQueue from "../queues/reminderQueue.js";
 import Task from "../models/Task.js";
 import { sendReminderEmail, verifyEmailConnection } from "../services/emailService.js";
 import mongoose from "mongoose";
+import "../models/User.js";
 
 async function startWorker() {
   await connectDB();
