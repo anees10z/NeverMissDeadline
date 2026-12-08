@@ -1,10 +1,16 @@
+
 import mongoose from "mongoose";
 
 export async function connectDB() {
-  if (!process.env.MONGODB_URI) {
-    throw new Error("MONGODB_URI is missing in .env");
+  const mongoUri =
+    process.env.NODE_ENV === "test"
+      ? process.env.TEST_MONGODB_URI
+      : process.env.MONGODB_URI;
+
+  if (!mongoUri) {
+    throw new Error("MongoDB connection URI is missing.");
   }
 
-  await mongoose.connect(process.env.MONGODB_URI);
+  await mongoose.connect(mongoUri);
   console.log("MongoDB connected successfully");
 }
